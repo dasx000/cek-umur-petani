@@ -175,8 +175,8 @@ body {
 }
 
 .target-card.warning {
-  background: linear-gradient(135deg, #fff7ed, #ffffff);
-  border-left: 6px solid #ee4646;
+  background: linear-gradient(135deg, #ffeded, #ff6e6e);
+  border-left: 6px solid #f50e0e;
 }
 
 .target-value {
