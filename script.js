@@ -85,16 +85,26 @@ function processFile() {
     // ===============================
     const targetCard = document.getElementById('targetCard');
     const targetStatus = document.getElementById('targetStatus');
-
     if (total > 0 && targetCard && targetStatus) {
-      const milenialPercentage = ((age17to39 / total) * 100).toFixed(2);
+      const milenialPercentage = (age17to39 / total) * 100;
+      const targetPercent = 23;
+      const minimalMilenial = Math.ceil((targetPercent / 100) * total);
 
-      if (milenialPercentage > 23) {
-        targetStatus.innerHTML = `Target Tercapai ✅ (${milenialPercentage}%)`;
+      if (milenialPercentage >= targetPercent) {
+        targetStatus.innerHTML = `Target Tercapai ✅ (${milenialPercentage.toFixed(
+          2
+        )}%)`;
+
         targetCard.classList.remove('warning');
         targetCard.classList.add('success');
       } else {
-        targetStatus.innerHTML = `Target Belum Tercapai ⚠ (${milenialPercentage}%)`;
+        const kurang = minimalMilenial - age17to39;
+
+        targetStatus.innerHTML = `Target Belum Tercapai ⚠ (${milenialPercentage.toFixed(
+          2
+        )}%)<br>
+       Kurang <b>${kurang}</b> Petani Milenial`;
+
         targetCard.classList.remove('success');
         targetCard.classList.add('warning');
       }
