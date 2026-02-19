@@ -1,0 +1,197 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #f3f6f9;
+  color: #1e293b;
+}
+
+/* =======================
+   WRAPPER
+======================= */
+.app-wrapper {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+/* =======================
+   HEADER
+======================= */
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.header p {
+  margin-top: 8px;
+  color: #64748b;
+}
+
+/* =======================
+   UPLOAD SECTION
+======================= */
+.upload-section {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.button-group {
+  margin-top: 15px;
+}
+
+.btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 5px;
+  font-size: 14px;
+  transition: all 0.25s ease;
+}
+
+.btn-primary {
+  background: #16a34a;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #15803d;
+}
+
+.btn-danger {
+  background: #dc2626;
+  color: white;
+}
+
+.btn-danger:hover {
+  background: #b91c1c;
+}
+
+.btn-info {
+  background: #2563eb;
+  color: white;
+}
+
+.btn-info:hover {
+  background: #1d4ed8;
+}
+
+/* =======================
+   DASHBOARD GRID
+======================= */
+.dashboard {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 25px;
+  align-items: start;
+}
+
+/* =======================
+   SUMMARY CARD
+======================= */
+.summary-card {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+}
+
+.summary-title {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 10px;
+}
+
+.summary-value {
+  font-size: 42px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.summary-value small {
+  font-size: 16px;
+  font-weight: 400;
+  color: #64748b;
+  margin-left: 6px;
+}
+
+/* =======================
+   CHART CARD
+======================= */
+.chart-card {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+}
+
+/* =======================
+   RESPONSIVE
+======================= */
+@media (max-width: 768px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* chart */
+.chart-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  margin: 40px auto;
+  height: 400px;
+}
+
+@media (max-width: 768px) {
+  .chart-wrapper {
+    height: 320px;
+  }
+}
+
+/* TARGET */
+.target-card {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  border-left: 6px solid #ccc;
+}
+
+.target-card.success {
+  background: linear-gradient(135deg, #ecfdf5, #ffffff);
+  border-left: 6px solid #16a34a;
+}
+
+.target-card.warning {
+  background: linear-gradient(135deg, #fff7ed, #ffffff);
+  border-left: 6px solid #ee4646;
+}
+
+.target-value {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 10px 0;
+}
+
+.target-desc {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}

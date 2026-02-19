@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Analisis Klasifikasi Umur</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="app-wrapper">
+      <div class="header">
+        <h1>Analisis Klasifikasi Umur</h1>
+        <p>Validasi usia petani berdasarkan NIK / TTL</p>
+      </div>
+
+      <div class="upload-section">
+        <input type="file" id="fileInput" />
+        <div class="button-group">
+          <button class="btn btn-primary" id="processBtn">Proses</button>
+          <button class="btn btn-danger" id="clearBtn">Reset</button>
+          <button class="btn btn-info" id="pdfBtn">Export PDF</button>
+        </div>
+      </div>
+
+      <div class="dashboard" id="printArea">
+        <div class="target-card" id="targetCard">
+          <div class="summary-title">Status Target Petani Milenial</div>
+          <div class="target-value" id="targetStatus">-</div>
+          <div class="target-desc">Target nasional: Persentase > 23%</div>
+        </div>
+        <div class="chart-card">
+          <canvas id="chart"></canvas>
+        </div>
+        <div class="summary-card">
+          <div class="summary-title">Total Data Diproses</div>
+          <div class="summary-value">
+            <span id="totalData">0</span>
+            <small>Orang</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
