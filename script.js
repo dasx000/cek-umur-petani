@@ -9,11 +9,25 @@ document.getElementById('processBtn').addEventListener('click', processFile);
 document.getElementById('clearBtn').addEventListener('click', clearData);
 document.getElementById('pdfBtn').addEventListener('click', exportPDF);
 
+// ===============================
 function processFile() {
   const file = document.getElementById('fileInput').files[0];
 
   if (!file) {
     alert('Silakan upload file terlebih dahulu.');
+    return;
+  }
+  // VALIDASI FORMAT FILE
+  // ===============================
+  const allowedExtensions = ['xls', 'xlsx', 'csv'];
+  const fileName = file.name.toLowerCase();
+  const fileExtension = fileName.split('.').pop();
+
+  if (!allowedExtensions.includes(fileExtension)) {
+    alert(
+      'Format file tidak didukung!\nSilakan upload file Excel (.xls, .xlsx) atau CSV.'
+    );
+    fileInput.value = ''; // reset input
     return;
   }
 
@@ -26,6 +40,7 @@ function processFile() {
     const rows = XLSX.utils.sheet_to_json(sheet, { header: 1 });
 
     const today = new Date().getFullYear();
+    let year2 = today - 2000;
     let total = 0;
     let above39 = 0;
     let age17to39 = 0;
@@ -42,7 +57,8 @@ function processFile() {
       // Prioritas ambil dari NIK
       if (nik && nik.toString().length >= 12) {
         let yy = nik.toString().substring(10, 12);
-        year = yy > 26 ? 1900 + Number(yy) : 2000 + Number(yy);
+
+        year = yy > year2 ? 1900 + Number(yy) : 2000 + Number(yy);
       }
 
       // Jika NIK tidak valid, ambil dari TTL
@@ -136,10 +152,11 @@ function processFile() {
 
   reader.readAsArrayBuffer(file);
 }
+// ===============================
 
 function clearData() {
   document.getElementById('fileInput').value = '';
-  document.getElementById('totalData').innerText = '0 Orang';
+  document.getElementById('totalData').innerText = '0';
   if (chartInstance) chartInstance.destroy();
 
   const targetCard = document.getElementById('targetCard');
@@ -162,7 +179,7 @@ function exportPDF() {
   const opt = {
     margin: 10,
     filename: 'Laporan_Klasifikasi_Umur.pdf',
-    image: { type: 'jpeg', quality: 0.98 },
+    image: { type: 'pnh', quality: 1 },
     html2canvas: { scale: 2, useCORS: true },
     jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
   };
